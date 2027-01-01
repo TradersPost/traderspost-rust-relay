@@ -1,0 +1,40 @@
+[package]
+name = "traderspost-relay"
+version = "0.1.0"
+description = "Stands between the client of a trading app and TradersPost, in the server of that app."
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/TradersPost/traderspost-rust-relay"
+keywords = ["traderspost", "trading", "relay", "server"]
+categories = ["api-bindings", "web-programming::http-server"]
+edition = "2024"
+rust-version = "1.89"
+exclude = ["/.github"]
+
+[dependencies]
+aes-gcm = "0.10"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio", "ws"] }
+form_urlencoded = "1"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+hkdf = "0.12"
+humantime = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tower-http = { version = "0.7", features = ["cors"] }
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+traderspost = { version = "0.7", features = ["streaming"] }
+
+[dev-dependencies]
+tower = { version = "0.5", default-features = false, features = ["util"] }
+tokio = { version = "1", features = ["net", "rt-multi-thread", "signal"] }
+tokio-tungstenite = "0.30"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
