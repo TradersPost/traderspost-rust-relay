@@ -8,7 +8,7 @@ You need [Rust](https://rustup.rs) 1.89 or newer. The crate is not on crates.io 
 
 ```toml
 [dependencies]
-traderspost-relay = { git = "https://github.com/TradersPost/traderspost-rust-relay", branch = "main" }
+traderspost-relay = { git = "https://github.com/TradersPost/traderspost-rust-relay", tag = "v0.1.0" }
 ```
 
 [`examples/server.rs`](examples/server.rs) is a whole server. It is a router of [axum](https://docs.rs/axum), so your own calls, pages and layers go next to it.
